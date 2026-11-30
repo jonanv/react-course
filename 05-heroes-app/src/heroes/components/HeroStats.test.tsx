@@ -157,6 +157,8 @@ describe('HeroStats', () => {
 
         const favoritePercentage = screen.getByTestId('favorite-percentage');
         expect(favoritePercentage.innerHTML).toContain('4.00%');
+        const favoriteCount = screen.getByTestId('favorite-count');
+        expect(favoriteCount.innerHTML).toContain('1');
     });
     
 });

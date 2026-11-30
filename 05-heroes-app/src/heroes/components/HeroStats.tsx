@@ -47,7 +47,9 @@ export const HeroStats = () => {
                 icon={<Heart className="h-4 w-4 text-muted-foreground" />}
             >
                 <div className="text-2xl font-bold text-red-600">{ favoritCount }</div>
-                <p className="text-xs text-muted-foreground">{ ((favoritCount / summaryResponse.totalHeroes) * 100).toFixed(2) }% del total</p>
+                <p className="text-xs text-muted-foreground" data-testid="favorite-percentage">
+                    { ((favoritCount / summaryResponse.totalHeroes) * 100).toFixed(2) }% del total
+                </p>
             </HeroStatCard>
 
             <HeroStatCard 

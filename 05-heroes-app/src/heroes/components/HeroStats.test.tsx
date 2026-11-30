@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HeroStats } from "./HeroStats";
 import { useHeroSummary } from "../hooks/useHeroSummary";
 import type { SummaryInformationResponse } from "../interfaces/summary-information.response";
+import { FavoriteHeroContextProvider } from "../context/FavoriteHeroContext";
+import type { Hero } from "../interfaces/hero.interface";
 
 
 // Mock del hook useHeroSummary para controlar su comportamiento en las pruebas
@@ -36,10 +38,38 @@ const renderHeroStats = (mockData?: Partial<SummaryInformationResponse>) => {
 
     return render(
         <QueryClientProvider client={queryClient}>
-            <HeroStats />
+            <FavoriteHeroContextProvider>
+                <HeroStats />
+            </FavoriteHeroContextProvider>
         </QueryClientProvider>
     );
 }
+
+const mockHero: Hero = {
+    "id": "1",
+    "name": "Clark Kent",
+    "slug": "clark-kent",
+    "alias": "Superman",
+    "powers": [
+        "Súper fuerza",
+        "Vuelo",
+        "Visión de calor",
+        "Visión de rayos X",
+        "Invulnerabilidad",
+        "Súper velocidad"
+    ],
+    "description": "El Último Hijo de Krypton, protector de la Tierra y símbolo de esperanza para toda la humanidad.",
+    "strength": 10,
+    "intelligence": 8,
+    "speed": 9,
+    "durability": 10,
+    "team": "Liga de la Justicia",
+    "image": "1.jpeg",
+    "firstAppearance": "1938",
+    "status": "Active",
+    "category": "Hero",
+    "universe": "DC"
+};
 
 const mockSummaryData: SummaryInformationResponse = {
     "totalHeroes": 25,
@@ -94,7 +124,7 @@ const mockSummaryData: SummaryInformationResponse = {
     },
     "heroCount": 18,
     "villainCount": 7
-}
+};
 
 describe('HeroStats', () => {
     test('Should render component with default values', () => {
@@ -109,13 +139,24 @@ describe('HeroStats', () => {
     test('Should render HeroStats with mock information', () => {
         const { container } = renderHeroStats(mockSummaryData);
 
-        screen.debug();
+        // screen.debug();
 
         expect(screen.getByText('Total de personajes')).toBeDefined();
         expect(screen.getByText('Favoritos')).toBeDefined();
         expect(screen.getByText('El más fuerte')).toBeDefined();
         expect(screen.getByText('El más inteligente')).toBeDefined();
         expect(container).toMatchSnapshot();
+    });
+    
+    test('Should change the percentage of favorites when a hero to added to favorites', () => {
+        localStorage.setItem('favorites', JSON.stringify([mockHero]));
+
+        renderHeroStats(mockSummaryData);
+
+        screen.debug();
+
+        const favoritePercentage = screen.getByTestId('favorite-percentage');
+        expect(favoritePercentage.innerHTML).toContain('4.00%');
     });
     
 });

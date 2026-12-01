@@ -153,12 +153,15 @@ describe('HeroStats', () => {
 
         renderHeroStats(mockSummaryData);
 
-        screen.debug();
+        const favoritePercentageElement = screen.getByTestId('favorite-percentage');
+        expect(favoritePercentageElement.innerHTML).toContain('4.00%');
 
-        const favoritePercentage = screen.getByTestId('favorite-percentage');
-        expect(favoritePercentage.innerHTML).toContain('4.00%');
-        const favoriteCount = screen.getByTestId('favorite-count');
-        expect(favoriteCount.innerHTML).toContain('1');
+        screen.debug(favoritePercentageElement);
+        
+        const favoriteCountElement = screen.getByTestId('favorite-count');
+        expect(favoriteCountElement.innerHTML).toContain('1');
+        
+        screen.debug(favoriteCountElement);
     });
     
 });

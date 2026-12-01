@@ -1,4 +1,4 @@
-import { use, useMemo } from "react";
+import { use } from "react";
 
 // Imports
 import { Heart, Trophy, Users, Zap } from "lucide-react";

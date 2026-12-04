@@ -1,4 +1,4 @@
-import { Outlet, RouterProvider } from "react-router";
+import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
 import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
@@ -22,7 +22,12 @@ describe('appRouter', () => {
     });
     
     test('Should render home page at root path', () => {
-        render(<RouterProvider router={appRouter} />)
+        // Simular la navegación a la ruta raíz ("/") y renderizar el componente correspondiente. Se utiliza createMemoryRouter para crear un router en memoria que nos permite controlar las rutas y entradas iniciales para las pruebas.
+        const router = createMemoryRouter(appRouter.routes, {
+            initialEntries: ['/'],
+        });
+
+        render(<RouterProvider router={router} />)
 
         screen.debug();
         expect(screen.getByTestId('home-page')).toBeDefined();

@@ -1,4 +1,4 @@
-import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
+import { createMemoryRouter, Outlet, RouterProvider, useParams } from "react-router";
 import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
@@ -16,6 +16,19 @@ vi.mock('@/heroes/pages/home/HomePage', () => ({
     HomePage: () => <div data-testid="home-page"></div>
 }));
 
+// Mocking del componente HeroPage con un comportamiento simulado que utiliza useParams para obtener el parámetro idSlug de la URL y mostrarlo en el contenido del componente. Esto nos permite verificar que la ruta se está resolviendo correctamente y que los parámetros se están pasando como se espera.
+vi.mock('@/heroes/pages/hero/HeroPage', () => ({
+    HeroPage: () => {
+        const { idSlug = '' } = useParams();
+
+        return (
+            <div data-testid="hero-page">
+                HeroPage - { idSlug }
+            </div>
+        )
+    }
+}))
+
 describe('appRouter', () => {
     test('Should be configured as expected', () => {
         expect(appRouter.routes).toMatchSnapshot();
@@ -29,8 +42,19 @@ describe('appRouter', () => {
 
         render(<RouterProvider router={router} />)
 
-        screen.debug();
+        // screen.debug();
         expect(screen.getByTestId('home-page')).toBeDefined();
+    });
+
+    test('Should render hero page at /heroes/:idSlug path', () => {
+        const router = createMemoryRouter(appRouter.routes, {
+            initialEntries: ['/heroes/clark-kent'],
+        });
+
+        render(<RouterProvider router={router} />)
+
+        // screen.debug();
+        expect(screen.getByTestId('hero-page').innerHTML).toContain('clark-kent');
     });
     
 });

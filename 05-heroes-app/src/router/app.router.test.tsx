@@ -27,7 +27,12 @@ vi.mock('@/heroes/pages/hero/HeroPage', () => ({
             </div>
         )
     }
-}))
+}));
+
+// Mocking del componente SearchPage con lazy loading para que podamos testear la carga del componente de manera asíncrona. Esto nos permite verificar que el router está manejando correctamente las rutas y que el componente se está cargando como se espera.
+vi.mock('@/heroes/pages/search/SearchPage', () => ({
+    default: () => <div data-testid="search-page"></div>
+}));
 
 describe('appRouter', () => {
     test('Should be configured as expected', () => {
@@ -40,7 +45,7 @@ describe('appRouter', () => {
             initialEntries: ['/'],
         });
 
-        render(<RouterProvider router={router} />)
+        render(<RouterProvider router={router} />);
 
         // screen.debug();
         expect(screen.getByTestId('home-page')).toBeDefined();
@@ -51,10 +56,21 @@ describe('appRouter', () => {
             initialEntries: ['/heroes/clark-kent'],
         });
 
-        render(<RouterProvider router={router} />)
+        render(<RouterProvider router={router} />);
 
         // screen.debug();
         expect(screen.getByTestId('hero-page').innerHTML).toContain('clark-kent');
+    });
+
+    test('Should render search page at /search path with lazy loading', async () => {
+        const router = createMemoryRouter(appRouter.routes, {
+            initialEntries: ['/search'],
+        });
+
+        render(<RouterProvider router={router} />);
+
+        expect(await screen.findByTestId('search-page')).toBeDefined();
+        // screen.debug();
     });
     
 });

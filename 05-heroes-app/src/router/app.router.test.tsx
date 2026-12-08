@@ -34,6 +34,10 @@ vi.mock('@/heroes/pages/search/SearchPage', () => ({
     default: () => <div data-testid="search-page"></div>
 }));
 
+vi.mock('@/admin/pages/AdminPage', () => ({
+    default: () => <div data-testid="admin-page"></div>
+}));
+
 describe('appRouter', () => {
     test('Should be configured as expected', () => {
         expect(appRouter.routes).toMatchSnapshot();
@@ -81,6 +85,17 @@ describe('appRouter', () => {
         render(<RouterProvider router={router} />);
 
         expect(screen.getByTestId('home-page')).toBeDefined();
+        // screen.debug();
+    });
+
+    test('Should render admin page path', async () => {
+        const router = createMemoryRouter(appRouter.routes, {
+            initialEntries: ['/admin'],
+        });
+
+        render(<RouterProvider router={router} />);
+
+        expect(await screen.findByTestId('admin-page')).toBeDefined();
         // screen.debug();
     });
     

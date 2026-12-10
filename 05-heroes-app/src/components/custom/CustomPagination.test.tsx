@@ -25,7 +25,7 @@ const renderWithRouter = (component: React.JSX.Element) => {
 describe('CustomPagination', () => {
     test('Should render component with default values', () => {
         renderWithRouter(<CustomPagination totalPages={5} />);
-        screen.debug();
+        // screen.debug();
 
         expect(screen.getByText('Anterior')).toBeDefined();
         expect(screen.getByText('Siguiente')).toBeDefined();
@@ -35,6 +35,14 @@ describe('CustomPagination', () => {
         expect(screen.getByText('3')).toBeDefined();
         expect(screen.getByText('4')).toBeDefined();
         expect(screen.getByText('5')).toBeDefined();
+    });
+
+    test('Should disabled previous button when page is 1', () => {
+        renderWithRouter(<CustomPagination totalPages={5} />);
+        // screen.debug();
+
+        const previousButton = screen.getByText('Anterior');
+        expect(previousButton.getAttributeNames()).toContain('disabled');
     });
     
 });

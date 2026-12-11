@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
 import { CustomPagination } from "./CustomPagination";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, type InitialEntry } from "react-router";
 import type { PropsWithChildren } from "react";
 
 
@@ -14,9 +14,9 @@ vi.mock("../ui/button", () => ({
 }));
 
 // Función auxiliar para renderizar el componente con un MemoryRouter, lo que permite simular la navegación y las rutas en un entorno de prueba. Esto es útil para componentes que dependen del enrutamiento, como CustomPagination, que utiliza useSearchParams para manejar los parámetros de búsqueda en la URL.
-const renderWithRouter = (component: React.JSX.Element) => {
+const renderWithRouter = (component: React.JSX.Element, initialEntries?: InitialEntry[]) => {
     return render(
-        <MemoryRouter>
+        <MemoryRouter initialEntries={initialEntries}>
             { component }
         </MemoryRouter>
     );
@@ -39,10 +39,18 @@ describe('CustomPagination', () => {
 
     test('Should disabled previous button when page is 1', () => {
         renderWithRouter(<CustomPagination totalPages={5} />);
-        // screen.debug();
-
+        
         const previousButton = screen.getByText('Anterior');
+        // screen.debug(previousButton);
         expect(previousButton.getAttributeNames()).toContain('disabled');
+    });
+
+    test('Should disabled next button when we are in the last page', () => {
+        renderWithRouter(<CustomPagination totalPages={5} />, ['/?page=5']);
+        
+        const nextButton = screen.getByText('Siguiente');
+        // screen.debug(nextButton);
+        expect(nextButton.getAttributeNames()).toContain('disabled');
     });
     
 });

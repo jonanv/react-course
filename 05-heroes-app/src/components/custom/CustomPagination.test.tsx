@@ -52,5 +52,17 @@ describe('CustomPagination', () => {
         // screen.debug(nextButton);
         expect(nextButton.getAttributeNames()).toContain('disabled');
     });
+
+    test('Should disabled button 3 when we are in page 3', () => {
+        renderWithRouter(<CustomPagination totalPages={10} />, ['/?page=3']);
+        
+        const button2 = screen.getByText('2');
+        const button3 = screen.getByText('3');
+        // screen.debug(button2);
+        // screen.debug(button3);
+        expect(button2.getAttribute('variant')).toBe('outline');
+        expect(button3.getAttribute('variant')).toBe('default');
+    });
+    
     
 });

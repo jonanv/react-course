@@ -1,4 +1,4 @@
-import { describe, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
 import { MemoryRouter, type InitialEntry } from "react-router";
@@ -41,9 +41,10 @@ const renderHomePage = (component: React.JSX.Element, initialEntries?: InitialEn
 
 describe('HomePage', () => {
     test('Should render HomePage with default values', () => {
-        renderHomePage(<HomePage />);
+        const { container } = renderHomePage(<HomePage />);
 
-        screen.debug();
+        // screen.debug();
+        expect(container).toMatchSnapshot();
     });
     
 });

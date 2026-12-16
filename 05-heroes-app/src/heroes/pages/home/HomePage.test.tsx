@@ -46,5 +46,9 @@ describe('HomePage', () => {
         // screen.debug();
         expect(container).toMatchSnapshot();
     });
-    
+
+    test('Should call usePaginatedHero with default values', () => {
+        renderHomePage(<HomePage />);
+        expect(mockUsePaginatedHero).toHaveBeenCalledWith(1, 6, 'all');
+    });
 });

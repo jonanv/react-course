@@ -51,4 +51,9 @@ describe('HomePage', () => {
         renderHomePage(<HomePage />);
         expect(mockUsePaginatedHero).toHaveBeenCalledWith(1, 6, 'all');
     });
+
+    test('Should call usePaginatedHero with custom query params', () => {
+        renderHomePage(<HomePage />, ['/?page=2&limit=10&category=favorites']);
+        expect(mockUsePaginatedHero).toHaveBeenCalledWith(2, 10, 'favorites');
+    });
 });

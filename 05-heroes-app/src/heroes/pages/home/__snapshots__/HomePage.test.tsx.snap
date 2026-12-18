@@ -142,6 +142,7 @@ exports[`HomePage > Should render HomePage with default values 1`] = `
           />
         </svg>
         Favorites (
+        0
         )
       </button>
       <button

@@ -1,7 +1,7 @@
 import { describe, test } from "vitest";
 import { render } from "@testing-library/react";
 
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, type InitialEntry } from "react-router";
 
 import SearchPage from "./SearchPage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -15,9 +15,9 @@ const queryClient = new QueryClient({
     }
 });
 
-const renderSearchPage = (component: React.JSX.Element) => {
+const renderSearchPage = (component: React.JSX.Element, initialEntries?: InitialEntry[]) => {
     return render(
-        <MemoryRouter>
+        <MemoryRouter initialEntries={initialEntries}>
             <QueryClientProvider client={queryClient}>
                 { component }
             </QueryClientProvider>
@@ -30,5 +30,5 @@ describe('SearchPage', () => {
         renderSearchPage(<SearchPage />); 
     });
     
-    
+
 });

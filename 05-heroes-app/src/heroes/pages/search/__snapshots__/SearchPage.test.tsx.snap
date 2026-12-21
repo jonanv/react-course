@@ -378,7 +378,7 @@ exports[`SearchPage > Should call search action with name and strength parameter
     />
   </div>
   <div
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8"
+    data-testid="hero-grid"
   />
 </div>
 `;
@@ -761,7 +761,7 @@ exports[`SearchPage > Should call search action with name parameter 1`] = `
     />
   </div>
   <div
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8"
+    data-testid="hero-grid"
   />
 </div>
 `;
@@ -1144,7 +1144,7 @@ exports[`SearchPage > Should call search action with strength parameter 1`] = `
     />
   </div>
   <div
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8"
+    data-testid="hero-grid"
   />
 </div>
 `;
@@ -1527,7 +1527,7 @@ exports[`SearchPage > Should render SearchPage with default values 1`] = `
     />
   </div>
   <div
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8"
+    data-testid="hero-grid"
   />
 </div>
 `;

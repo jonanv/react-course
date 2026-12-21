@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 
 import { MemoryRouter, type InitialEntry } from "react-router";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { Hero } from "@/heroes/interfaces/hero.interface";
 import { searchHeroesAction } from "@/heroes/actions/search-heroes.action";
 import SearchPage from "./SearchPage";
 
@@ -13,6 +14,18 @@ const mockSearchHeroesAction = vi.mocked(searchHeroesAction);
 
 vi.mock('@/components/custom/CustomJumbotron', () => ({
     CustomJumbotron: () => <div data-testid="custom-jumbotron"></div>
+}));
+
+vi.mock('@/heroes/components/HeroGrid', () => ({
+    HeroGrid: ({ heroes }: { heroes: Hero[] }) => <div data-testid="hero-grid">
+        {
+            heroes.map((hero: Hero) => (
+                <div key={hero.id}>
+                    { hero.name }
+                </div>
+            ))
+        }
+    </div>
 }));
 
 const queryClient = new QueryClient({
@@ -84,6 +97,26 @@ describe('SearchPage', () => {
 
         expect(container).toMatchSnapshot();
 
-        screen.debug();
+        // screen.debug();
     });
+
+    test('Should render HeroGrid with search results', async () => {
+        const mockHeroes = [
+            { id: "1", name: "Clark Kent" } as unknown as Hero,
+            { id: "2", name: "Bruce Weyne" } as unknown as Hero
+        ];
+
+        mockSearchHeroesAction.mockResolvedValue(mockHeroes);
+
+        renderSearchPage(<SearchPage />);
+
+        await waitFor(() => {
+            expect(screen.getByText('Clark Kent')).toBeDefined();
+            expect(screen.getByText('Bruce Weyne')).toBeDefined();
+        });
+
+        // const HeroGridContainer = screen.getAllByTestId('hero-grid');
+        // screen.debug(HeroGridContainer);
+    });
+    
 });

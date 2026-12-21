@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
 import { MemoryRouter, type InitialEntry } from "react-router";
@@ -34,6 +34,11 @@ const renderSearchPage = (component: React.JSX.Element, initialEntries?: Initial
 }
 
 describe('SearchPage', () => {
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
     test('Should render SearchPage with default values', () => {
         const { container } = renderSearchPage(<SearchPage />);
         expect(mockSearchHeroesAction).toHaveBeenCalledWith({
@@ -43,8 +48,19 @@ describe('SearchPage', () => {
 
         expect(container).toMatchSnapshot();
 
-        screen.debug();
+        // screen.debug();
     });
+    
+    test('Should call search action with name parameter', () => {
+        const { container } = renderSearchPage(<SearchPage />, ['/search?name=superman']);
+        expect(mockSearchHeroesAction).toHaveBeenCalledWith({
+            name: "superman",
+            strength: "",
+        });
+
+        expect(container).toMatchSnapshot();
+
+        screen.debug();
     });
     
 

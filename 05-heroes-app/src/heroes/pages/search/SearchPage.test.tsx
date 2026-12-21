@@ -1,11 +1,19 @@
-import { describe, test } from "vitest";
-import { render } from "@testing-library/react";
+import { describe, expect, test, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
 
 import { MemoryRouter, type InitialEntry } from "react-router";
 
-import SearchPage from "./SearchPage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { searchHeroesAction } from "@/heroes/actions/search-heroes.action";
+import SearchPage from "./SearchPage";
 
+
+vi.mock('@/heroes/actions/search-heroes.action');
+const mockSearchHeroesAction = vi.mocked(searchHeroesAction);
+
+vi.mock('@/components/custom/CustomJumbotron', () => ({
+    CustomJumbotron: () => <div data-testid="custom-jumbotron"></div>
+}));
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -27,7 +35,16 @@ const renderSearchPage = (component: React.JSX.Element, initialEntries?: Initial
 
 describe('SearchPage', () => {
     test('Should render SearchPage with default values', () => {
-        renderSearchPage(<SearchPage />); 
+        const { container } = renderSearchPage(<SearchPage />);
+        expect(mockSearchHeroesAction).toHaveBeenCalledWith({
+            name: "",
+            strength: "",
+        });
+
+        expect(container).toMatchSnapshot();
+
+        screen.debug();
+    });
     });
     
 

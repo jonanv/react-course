@@ -72,8 +72,18 @@ describe('SearchPage', () => {
 
         expect(container).toMatchSnapshot();
 
+        // screen.debug();
+    });
+
+    test('Should call search action with name and strength parameter', () => {
+        const { container } = renderSearchPage(<SearchPage />, ['/search?name=batman&strength=8']);
+        expect(mockSearchHeroesAction).toHaveBeenCalledWith({
+            name: "batman",
+            strength: "8",
+        });
+
+        expect(container).toMatchSnapshot();
+
         screen.debug();
     });
-    
-
 });

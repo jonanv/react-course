@@ -50,7 +50,7 @@ export const SearchControls = () => {
                 </div>
 
                 {/* Action buttons */}
-                <div className="flex gap-2">
+                <div className="flex gap-2" data-testid="action-buttons">
                     <Button variant={activeAccordion === 'advance-filters' ? "default" : "outline"} 
                         className="h-12"
                         onClick={() => 
@@ -80,7 +80,8 @@ export const SearchControls = () => {
             </div>
 
             {/* Advanced Filters */}
-            <Accordion value={activeAccordion ? [activeAccordion] : []}>
+            <Accordion value={activeAccordion ? [activeAccordion] : []}
+                data-testid="accordion">
                 <AccordionItem value='advance-filters'>
                     <AccordionContent>
 

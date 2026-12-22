@@ -13,7 +13,7 @@ vi.mock('@/heroes/actions/search-heroes.action');
 const mockSearchHeroesAction = vi.mocked(searchHeroesAction);
 
 vi.mock('@/components/custom/CustomJumbotron', () => ({
-    CustomJumbotron: () => <div data-testid="custom-jumbotron"></div>
+    CustomJumbotron: () => <div data-testid="custom-jumbotron"></div>,
 }));
 
 vi.mock('@/heroes/components/HeroGrid', () => ({
@@ -25,7 +25,11 @@ vi.mock('@/heroes/components/HeroGrid', () => ({
                 </div>
             ))
         }
-    </div>
+    </div>,
+}));
+
+vi.mock('./ui/SearchControls', () => ({
+    SearchControls: () => <div data-testid="search-controls"></div>,
 }));
 
 const queryClient = new QueryClient({

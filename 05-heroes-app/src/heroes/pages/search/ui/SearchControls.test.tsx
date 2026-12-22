@@ -93,4 +93,32 @@ describe('SearchControls', () => {
         expect(getLocation().search).toContain('active-accordion=advance-filters');
         expect(screen.getByText('Filtros avanzados')).toBeDefined();
     });
+
+    test('Should accordion be open when active-accordion is set', () => {
+        renderSearchControlWithRouter(
+            <SearchControls />, 
+            ['/search?name=Batman&active-accordion=advance-filters']
+        );
+
+        const accordion = screen.getByTestId('accordion');
+        const accordionItems = accordion.querySelector('div');
+
+        // screen.debug(accordion);
+
+        expect(accordionItems?.getAttribute('data-open')).toBe('');
+    });
+
+    test('Should accordion be open when active-accordion is not set', () => {
+        renderSearchControlWithRouter(
+            <SearchControls />, 
+            ['/search?name=Batman']
+        );
+
+        const accordion = screen.getByTestId('accordion');
+        const accordionItems = accordion.querySelector('div');
+
+        // screen.debug(accordion);
+
+        expect(accordionItems?.getAttribute('data-closed')).toBe('');
+    });
 });

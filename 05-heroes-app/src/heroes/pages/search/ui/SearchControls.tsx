@@ -80,7 +80,8 @@ export const SearchControls = () => {
             </div>
 
             {/* Advanced Filters */}
-            <Accordion value={activeAccordion ? [activeAccordion] : []}>
+            <Accordion value={activeAccordion ? [activeAccordion] : []}
+                data-testid="accordion">
                 <AccordionItem value='advance-filters'>
                     <AccordionContent>
 

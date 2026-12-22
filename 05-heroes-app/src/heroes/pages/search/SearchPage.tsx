@@ -14,7 +14,7 @@ import { HeroGrid } from "@/heroes/components/HeroGrid";
 
 export const SearchPage = () => {
 
-    const [searchParams, setSearchParams] = useSearchParams();
+    const [searchParams] = useSearchParams();
 
     const name = searchParams.get('name') ?? '';
     // const team = searchParams.get('team') ?? '';

@@ -1,6 +1,6 @@
 // Imports
 import { lazy } from "react";
-import { createBrowserRouter, Navigate } from "react-router";
+import { createHashRouter, Navigate } from "react-router";
 
 // Layout component
 import { AdminLayout } from "@/admin/layouts/AdminLayout";
@@ -14,7 +14,8 @@ import { HeroPage } from "@/heroes/pages/hero/HeroPage";
 const AdminPage = lazy(() => import("@/admin/pages/AdminPage"));
 const SearchPage = lazy(() => import("@/heroes/pages/search/SearchPage"));
 
-export const appRouter = createBrowserRouter([
+// export const appRouter = createBrowserRouter([
+export const appRouter = createHashRouter([
     {
         path: "/",
         element: <HeroesLayout />,

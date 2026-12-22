@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
-import { MemoryRouter, type InitialEntry } from "react-router";
+import { MemoryRouter, useLocation, type InitialEntry } from "react-router";
 
 import { SearchControls } from "./SearchControls";
 
@@ -16,11 +16,24 @@ if (typeof window.ResizeObserver === 'undefined') {
 }
 
 const renderSearchControlWithRouter = (component: React.JSX.Element, initialEntries?: InitialEntry[]) => {
-    return render(
+    let currentLocation!: ReturnType<typeof useLocation>;
+
+    const LocationSpy = () => {
+        currentLocation = useLocation();
+        return null;
+    };
+
+    const result = render(
         <MemoryRouter initialEntries={initialEntries}>
             { component }
+            <LocationSpy />
         </MemoryRouter>
-    )
+    );
+
+    return {
+        ...result,
+        getLocation: () => currentLocation,
+    };
 }
 
 describe('SearchControls', () => {
@@ -48,8 +61,36 @@ describe('SearchControls', () => {
         fireEvent.keyDown(input, { key: 'Enter' });
         
         expect(input.getAttribute('value')).toBe('Superman');
-        screen.debug(input);
+        // screen.debug(input);
     });
     
-    
+    test('Should change params strength when slider is changed', () => {
+        renderSearchControlWithRouter(
+            <SearchControls />, 
+            ['/search?name=Batman&active-accordion=advance-filters']
+        );
+
+        const slider = screen.getByRole('slider', { hidden: true });
+        expect(slider.getAttribute('aria-valuenow')).toBe('0');
+        
+        fireEvent.keyDown(slider, { key: 'ArrowRight' });
+        expect(slider.getAttribute('aria-valuenow')).toBe('1');
+        
+        // screen.debug(slider);
+    });
+
+    test('Should accordion be open when active-accordion is set', () => {
+        const { getLocation } = renderSearchControlWithRouter(
+            <SearchControls />, 
+            ['/search?name=Batman']
+        );
+
+        const buttons = screen.getByTestId('action-buttons');
+        const [filterButton] = within(buttons).getAllByRole('button');
+
+        fireEvent.click(filterButton);
+
+        expect(getLocation().search).toContain('active-accordion=advance-filters');
+        expect(screen.getByText('Filtros avanzados')).toBeDefined();
+    });
 });

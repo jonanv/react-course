@@ -50,7 +50,7 @@ export const SearchControls = () => {
                 </div>
 
                 {/* Action buttons */}
-                <div className="flex gap-2">
+                <div className="flex gap-2" data-testid="action-buttons">
                     <Button variant={activeAccordion === 'advance-filters' ? "default" : "outline"} 
                         className="h-12"
                         onClick={() => 

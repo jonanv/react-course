@@ -1,7 +1,13 @@
+import { RouterProvider } from "react-router";
+
+// Imports
+import { appRouter } from "./router/app.router";
+
+
 export const TesloShopApp = () => {
     return (
-        <div>
-            <h1>TesloShopApp</h1>
-        </div>
+        <RouterProvider router={appRouter}>
+
+        </RouterProvider>
     );
 };

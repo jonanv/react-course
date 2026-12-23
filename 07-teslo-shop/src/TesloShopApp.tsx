@@ -1,5 +1,7 @@
 export const TesloShopApp = () => {
     return (
-        <div>TesloShopApp</div>
+        <div>
+            <h1>TesloShopApp</h1>
+        </div>
     );
 };

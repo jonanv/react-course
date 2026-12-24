@@ -11,6 +11,7 @@ import type { Category } from "../interfaces/category.interface";
 
 
 export const FilterSidebar = () => {
+
     const categories: Category[] = [
         { id: "tshirts", label: "Camisetas", count: 12 },
         { id: "hoodies", label: "Sudaderas", count: 8 },
@@ -41,17 +42,17 @@ export const FilterSidebar = () => {
             </div>
 
             {/* Sizes */}
-            <CategoryGrid categoryName="Tallas" categories={sizes} />
+            <CategoryGrid title="Tallas" categories={sizes} paramKey="size" />
 
             <Separator />
             
             {/* Categories */}
-            <CategoryGrid categoryName="Categorías" categories={categories} />
+            <CategoryGrid title="Categorías" categories={categories} paramKey="category" />
 
             <Separator />
             
             {/* Colors */}
-            <CategoryGrid categoryName="Colores" categories={colors} />
+            <CategoryGrid title="Colores" categories={colors} paramKey="color" />
 
             <Separator />
 

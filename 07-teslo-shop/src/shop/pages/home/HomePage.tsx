@@ -1,16 +1,16 @@
 // UI Components
-import { Button } from "@/components/ui/button";
 
 // Custom Components
 import { CustomJumbotron } from "@/shop/components/CustomJumbotron";
+import { CustomPagination } from "@/components/custom/CustomPagination";
 
 
 export const HomePage = () => {
     return (
         <>
-            <CustomJumbotron title="Estilo Tesla"/>
+            <CustomJumbotron title="Estilo Tesla" />
 
-            <Button>Hola Mundo!</Button>
+            <CustomPagination totalPages={8} siblings={1} jump={5} />
         </>
     );
 };

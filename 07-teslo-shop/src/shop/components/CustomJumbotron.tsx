@@ -1,12 +1,11 @@
 // UI Components
 import { Button } from "@/components/ui/button";
 
-// Interfaces
+
 interface Props {
     title: string;
     subtitle?: string;
 };
-
 
 export const CustomJumbotron = ({ title, subtitle }: Props) => {
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 
 // Imports
 import { Filter, Grid, List } from "lucide-react";
@@ -15,13 +16,27 @@ import type { Product } from "@/mocks/products.mock";
 
 
 interface Props {
-    products: Product[]
+    products: Product[];
 };
 
 export const ProductsGrid = ({ products }: Props) => {
 
     const [showFilters, setShowFilters] = useState(false);
-    const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const viewMode = searchParams.get('viewMode') || 'grid';
+
+    const handleViewModeChange = (mode: string) => {
+        // Otra forma de hacerlo
+        // searchParams.set('viewMode', mode);
+        // setSearchParams(searchParams);
+
+        setSearchParams((prev) => {
+            const params = new URLSearchParams(prev);
+            params.set('viewMode', mode.toString());
+            return params;
+        });
+    }
     
     return (
         <>
@@ -49,7 +64,7 @@ export const ProductsGrid = ({ products }: Props) => {
                                 <Button
                                     variant={viewMode === 'grid' ? 'default' : 'ghost'}
                                     size="sm"
-                                    onClick={() => setViewMode('grid')}
+                                    onClick={() => handleViewModeChange('grid')}
                                     className="rounded-r-none"
                                 >
                                     <Grid className="h-4 w-4" />
@@ -57,7 +72,7 @@ export const ProductsGrid = ({ products }: Props) => {
                                 <Button
                                     variant={viewMode === 'list' ? 'default' : 'ghost'}
                                     size="sm"
-                                    onClick={() => setViewMode('list')}
+                                    onClick={() => handleViewModeChange('list')}
                                     className="rounded-l-none"
                                 >
                                     <List className="h-4 w-4" />

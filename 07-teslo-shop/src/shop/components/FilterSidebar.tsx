@@ -1,19 +1,24 @@
 // UI Components
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 
+// Custom Components
+import { CategoryGrid } from "./CategoryGrid";
+
+// Interfaces
+import type { Category } from "../interfaces/category.interface";
+
 
 export const FilterSidebar = () => {
-    const categories = [
+    const categories: Category[] = [
         { id: "tshirts", label: "Camisetas", count: 12 },
         { id: "hoodies", label: "Sudaderas", count: 8 },
         { id: "jackets", label: "Chaquetas", count: 6 },
         { id: "accessories", label: "Accesorios", count: 15 },
     ];
 
-    const sizes = [
+    const sizes: Category[] = [
         { id: "xs", label: "XS" },
         { id: "s", label: "S" },
         { id: "m", label: "M" },
@@ -22,7 +27,7 @@ export const FilterSidebar = () => {
         { id: "xxl", label: "XXL" },
     ];
 
-    const colors = [
+    const colors: Category[] = [
         { id: "black", label: "Negro", color: "bg-black" },
         { id: "white", label: "Blanco", color: "bg-white border" },
         { id: "grey", label: "Gris", color: "bg-gray-400" },
@@ -36,59 +41,19 @@ export const FilterSidebar = () => {
             </div>
 
             {/* Sizes */}
-            <div className="space-y-4">
-                <h4 className="font-medium">Tallas</h4>
-                <div className="grid grid-cols-3 gap-2">
-                    {sizes.map((size) => (
-                        <Button
-                            key={size.id}
-                            variant="outline"
-                            size="sm"
-                            className="h-8"
-                        >
-                            {size.label}
-                        </Button>
-                    ))}
-                </div>
-            </div>
+            <CategoryGrid categoryName="Tallas" categories={sizes} />
 
             <Separator />
             
             {/* Categories */}
-            <div className="space-y-4">
-                <h4 className="font-medium">Categorías</h4>
-                <div className="grid grid-cols-3 gap-2">
-                    {categories.map((category) => (
-                        <Button
-                            key={category.id}
-                            variant="outline"
-                            size="sm"
-                            className="h-8"
-                        >
-                            {category.label}
-                        </Button>
-                    ))}
-                </div>
-            </div>
+            <CategoryGrid categoryName="Categorías" categories={categories} />
 
             <Separator />
             
             {/* Colors */}
-            <div className="space-y-4">
-                <h4 className="font-medium">Colores</h4>
-                <div className="grid grid-cols-3 gap-2">
-                    {colors.map((colors) => (
-                        <Button
-                            key={colors.id}
-                            variant="outline"
-                            size="sm"
-                            className="h-8"
-                        >
-                            {colors.label}
-                        </Button>
-                    ))}
-                </div>
-            </div>
+            <CategoryGrid categoryName="Colores" categories={colors} />
+
+            <Separator />
 
             {/* Price Range */}
             <div className="space-y-4">

@@ -1,3 +1,5 @@
+import { useSearchParams } from "react-router";
+
 // UI Components
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -11,6 +13,9 @@ import type { Category } from "../interfaces/category.interface";
 
 
 export const FilterSidebar = () => {
+
+    const [searchParams, setSearchParams] = useSearchParams();
+    const currentPrice = searchParams.get('price') || 'any';
 
     const categories: Category[] = [
         { id: "tshirts", label: "Camisetas", count: 12 },
@@ -34,6 +39,15 @@ export const FilterSidebar = () => {
         { id: "grey", label: "Gris", color: "bg-gray-400" },
         { id: "navy", label: "Azul Marino", color: "bg-blue-900" },
     ];
+
+    const handlePriceChange = (value: string) => {
+        setSearchParams((prev) => {
+            const params = new URLSearchParams(prev);
+            params.delete("page"); // vuelve a la primera página
+            params.set('price', value.toString());
+            return params;
+        });
+    }
 
     return (
         <div className="w-64 space-y-6">
@@ -59,7 +73,9 @@ export const FilterSidebar = () => {
             {/* Price Range */}
             <div className="space-y-4">
                 <h4 className="font-medium">Precio</h4>
-                <RadioGroup defaultValue="" className="space-y-3">
+                <RadioGroup defaultValue="" className="space-y-3"
+                    value={ currentPrice }
+                    onValueChange={ (value) => handlePriceChange(value) }>
                     <div className="flex items-center space-x-2">
                         <RadioGroupItem value="any" id="priceAny" />
                         <Label htmlFor="priceAny" className="text-sm cursor-pointer">Cualquier precio</Label>

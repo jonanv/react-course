@@ -34,7 +34,7 @@ export const appRouter = createBrowserRouter([
                 element: <HomePage />
             },
             {
-                path: 'gender',
+                path: 'gender/:gender',
                 element: <GenderPage />
             },
             {

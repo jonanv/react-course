@@ -12,7 +12,7 @@ import { products } from "@/mocks/products.mock";
 export const HomePage = () => {
     return (
         <>
-            <CustomJumbotron title="Estilo Tesla" />
+            <CustomJumbotron title="Productos para Todos" />
 
             <ProductsGrid products={products} />
 

@@ -1,18 +1,17 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 
 // Imports
 import { cn } from "cn";
 
 // UI Components
-import { Search, ShoppingBag, Menu } from "lucide-react";
+import { Search, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 
 export const CustomHeader = () => {
 
-    const [cartCount] = useState(3);
     const [searchParams, setSearchParams] = useSearchParams();
     const inputRef = useRef<HTMLInputElement>(null);
     const { gender } =  useParams();

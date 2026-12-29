@@ -62,14 +62,10 @@ export const DashboardPage = () => {
         <>
             <div className="flex-1 p-6">
                 {/* Welcome Section */}
-                <div className="mb-8">
-                    <h1 className="text-2xl font-bold text-gray-900 mb-2">
-                        Welcome back, John! 👋
-                    </h1>
-                    <p className="text-gray-600">
-                        Here's what's happening with your business today.
-                    </p>
-                </div>
+                <AdminTitle
+                    title="Welcome back, John! 👋"
+                    subtitle="Here's what's happening with your business today."
+                />
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">

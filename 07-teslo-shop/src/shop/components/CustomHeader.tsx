@@ -1,5 +1,8 @@
 import { useRef, useState } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
+
+// Imports
+import { cn } from "cn";
 
 // UI Components
 import { Search, ShoppingBag, Menu } from "lucide-react";
@@ -12,6 +15,7 @@ export const CustomHeader = () => {
     const [cartCount] = useState(3);
     const [searchParams, setSearchParams] = useSearchParams();
     const inputRef = useRef<HTMLInputElement>(null);
+    const { gender } =  useParams();
 
     const query = searchParams.get('query') || '';
 
@@ -41,18 +45,33 @@ export const CustomHeader = () => {
 
                 {/* Navigation - Desktop */}
                 <nav className="hidden md:flex items-center space-x-8">
-                    <a href="#" className="text-sm font-medium transition-colors hover:text-primary">
-                        Camisetas
-                    </a>
-                    <a href="#" className="text-sm font-medium transition-colors hover:text-primary">
-                        Sudaderas
-                    </a>
-                    <a href="#" className="text-sm font-medium transition-colors hover:text-primary">
-                        Chaquetas
-                    </a>
-                    <a href="#" className="text-sm font-medium transition-colors hover:text-primary">
-                        Accesorios
-                    </a>
+                    <Link to="/" 
+                        className={cn(`text-sm font-medium transition-colors hover:text-primary`,
+                            !gender ? `underline underline-offset-4` : ''
+                        )}>
+                        Todos
+                    </Link>
+                    <Link 
+                        to="gender/men" 
+                        className={cn(`text-sm font-medium transition-colors hover:text-primary`,
+                            gender === 'men' ? `underline underline-offset-4` : ''
+                        )}>
+                        Hombres
+                    </Link>
+                    <Link 
+                        to="gender/women" 
+                        className={cn(`text-sm font-medium transition-colors hover:text-primary`,
+                            gender === 'women' ? `underline underline-offset-4` : ''
+                        )}>
+                        Mujeres
+                    </Link>
+                    <Link 
+                        to="gender/kids" 
+                        className={cn(`text-sm font-medium transition-colors hover:text-primary`,
+                            gender === 'kids' ? `underline underline-offset-4` : ''
+                        )}>
+                        Niños
+                    </Link>
                 </nav>
 
                 {/* Search and Cart */}

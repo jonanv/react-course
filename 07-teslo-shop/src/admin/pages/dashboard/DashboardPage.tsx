@@ -2,10 +2,11 @@
 import { BarChart3, DollarSign, Eye, ShoppingCart, TrendingUp, Users } from "lucide-react";
 
 // Custom Components
-import ActivityFeed from "@/admin/components/ActivityFeed";
-import Chart from "@/admin/components/Chart";
-import QuickActions from "@/admin/components/QuickActions";
-import StatCard from "@/admin/components/StatCard";
+import { ActivityFeed } from "@/admin/components/ActivityFeed";
+import { Chart } from "@/admin/components/Chart";
+import { QuickActions } from "@/admin/components/QuickActions";
+import { StatCard } from "@/admin/components/StatCard";
+import { AdminTitle } from "@/admin/components/AdminTitle";
 
 
 const stats = [

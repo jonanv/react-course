@@ -101,6 +101,16 @@ export const CustomHeader = () => {
                             Login
                         </Button>
                     </Link>
+
+                    <Link to={'/admin'}>
+                        <Button 
+                            variant="destructive" 
+                            size="sm" 
+                            className="ml"
+                        >
+                            Admin
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </div>
